@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  image:
+    uses: ASHIFORG/gha-platform/.github/workflows/container-build.yml@main
+    with:
+      image-name: ${{ github.event.repository.name }}
+      push: ${{ github.event_name == 'push' }}
+    secrets: inherit
